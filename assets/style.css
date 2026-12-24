@@ -478,3 +478,5 @@ footer a{color:#eadcff}
 .kchip i{font-style:normal;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:var(--kb);font-size:14px}
 .kchip:hover{border-color:var(--k);color:var(--k)}
 @media (max-width:640px){#elist.panel,.past .panel{grid-template-columns:1fr}.ev{grid-template-columns:66px 1fr}}
+.panel.ev-grid{background:none;box-shadow:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
+@media (max-width:640px){.panel.ev-grid{grid-template-columns:1fr}}
