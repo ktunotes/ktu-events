@@ -146,7 +146,7 @@ def page(title, desc, body, path, hero="", script="", head="", noindex=False):
     <span><a href="/">Upcoming events</a> · {' · '.join(f'<a href="/{s}">{e(n)}</a>' for _, s, n in KINDS[:4])} · <a href="{CAMPUS}/">KTU Campus</a> · <a href="https://ktunotes.in/">ktunotes.in</a></span>
   </div>
 </footer>
-<script type="module" src="/assets/app.js?v={V}"></script>
+<script type="module" src="/assets/app.js"></script>
 {script}
 </body>
 </html>
