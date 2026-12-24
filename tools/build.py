@@ -153,6 +153,19 @@ def page(title, desc, body, path, hero="", script="", head="", noindex=False):
 """
 
 
+def clip(t, n):
+    t = " ".join(str(t).split())
+    return t if len(t) <= n else t[:n - 1].rsplit(" ", 1)[0].rstrip(",.;:—-") + "…"
+
+
+def short_title(title, college):
+    """Event page title within ~65 characters: drop the college, then the suffix, before cutting words."""
+    for t in (f"{title} — {college} | KTU Events", f"{title} | KTU Events", title):
+        if len(t) <= 65:
+            return t
+    return clip(title, 65)
+
+
 def hero(crumb, h1, sub):
     return f'<div class="wrap hero"><div class="crumbs">{crumb}</div><h1>{e(h1)}</h1><p>{e(sub)}</p></div>'
 
@@ -256,7 +269,7 @@ def main():
 <section class="sec panel"><h2>About KTU Events</h2>
 <p>Tech fests, hackathons, workshops, arts and cultural fests at engineering colleges under APJ Abdul Kalam Technological University (KTU), Kerala, in one place. Events are posted by verified students of each college and checked before they're published. College details, reviews and KEAM cut-offs are on <a href="{CAMPUS}/">KTU Campus</a>; notes, question papers and the exam timetable are on <a href="https://ktunotes.in/">KTUNotes</a>.</p></section>"""
     nxt = ", ".join(x["title"] for x in up[:3])
-    write("index.html", page("KTU Events 2027 — Tech Fests, Hackathons & Workshops at Kerala Engineering Colleges",
+    write("index.html", page(f"KTU Events {int(today[:4]) + (today[5:7] >= '11')} — Tech Fests & Hackathons in Kerala",
                              ("Upcoming tech fests, hackathons and workshops at KTU engineering colleges in Kerala" + (f": {nxt}." if nxt else ".") + " Dates, venues and registration links.")[:300],
                              home, "/", hero=hero("Home", "Events at KTU colleges", "Tech fests, hackathons, workshops and cultural fests at Kerala engineering colleges, posted by verified students"),
                              script=f'<script type="module" src="/assets/list.js?v={V}"></script>'))
@@ -265,7 +278,7 @@ def main():
     for kind, slug, name in KINDS:
         sub = [x for x in evs if x["kind"] == kind]
         body, up = listing(sub, f"No upcoming {name.lower()} listed right now.", f' data-kind="{e(kind)}"')
-        write(f"{slug}.html", page(f"{name} at KTU Engineering Colleges {today[:4]}–{int(today[:4]) + 1} | KTU Events",
+        write(f"{slug}.html", page(f"{name} at KTU Colleges {today[:4]}–{str(int(today[:4]) + 1)[2:]} | KTU Events",
                                    f"Upcoming {name.lower()} at KTU engineering colleges in Kerala, with dates, venues and registration links.",
                                    f'<section class="sec">{filters_html(show_kind=False)}{body}</section>', f"/{slug}",
                                    hero=hero('<a href="/">Events</a> › ' + e(name), f"{name} at KTU colleges", f"Upcoming {name.lower()} at engineering colleges in Kerala"),
@@ -278,7 +291,7 @@ def main():
         sub = [x for x in evs if college_of(x).get("district") == d]
         body, up = listing(sub, f"No upcoming events at colleges in {d} listed right now.", f' data-dist="{e(d)}"')
         slug = f"events-in-{slugify(d)}"
-        write(f"{slug}.html", page(f"Engineering College Events in {d} — Fests & Hackathons | KTU Events",
+        write(f"{slug}.html", page(f"College Events in {d} — Fests & Hackathons",
                                    f"Upcoming tech fests, hackathons and workshops at KTU engineering colleges in {d}, Kerala.",
                                    f'<section class="sec">{filters_html(show_dist=False)}{body}</section>', f"/{slug}",
                                    hero=hero('<a href="/">Events</a> › ' + e(d), f"Events in {d}", f"Fests, hackathons and workshops at engineering colleges in {d}"),
@@ -292,8 +305,8 @@ def main():
         ended = (x.get("end") or x["start"]) < today
         others = sorted([y for y in evs if y is not x and (y.get("end") or y["start"]) >= today], key=lambda y: y["start"])[:4]
         body = f"""<section class="sec">{'<p class="note">This event has ended.</p>' if ended else ''}
-<div class="panel ev-full">
-  <div class="tags"><span class="tag">{e(x['kind'])}</span><span class="tag code">{e(x.get('mode', ''))}</span></div>
+<div class="panel ev-full" data-kind="{e(x['kind'])}">
+  <div class="tags"><span class="tag kind">{KIND_ICON.get(x['kind'], '✨')} {e(x['kind'])}</span><span class="tag code">{e(x.get('mode', ''))}</span></div>
   <dl class="facts">
     <dt>When</dt><dd>{fmt_range(x)}</dd>
     <dt>College</dt><dd>{f'<a href="{CAMPUS}/{e(x["college"])}">{e(c.get("name"))}</a>, {e(c.get("place"))}' if c else ''}</dd>
@@ -304,20 +317,21 @@ def main():
   {f'<p><a class="btn" href="{e(x["link"])}" target="_blank" rel="noopener nofollow ugc">Details / register on the organiser\'s page ↗</a></p>' if x.get('link') else ''}
   <p class="meta">Posted on KTU Events after review. Dates and fees can change — always check the organiser's page before you go.</p>
 </div></section>
-{f'<section class="sec"><h2>More upcoming events</h2><div class="panel">{"".join(card(y) for y in others)}</div></section>' if others else ''}"""
-        desc = (f"{x['title']}: {x['kind'].lower()} at {c.get('name', 'a KTU college')}, {fmt_range(x)}. " + x.get("desc", ""))[:300]
-        write(f"e/{x['slug']}.html", page(f"{x['title']} — {c.get('name', '')} | KTU Events", desc, body, ev_path(x),
+{f'<section class="sec"><h2>More upcoming events</h2><div class="panel ev-grid">{"".join(card(y) for y in others)}</div></section>' if others else ''}"""
+        desc = clip(f"{x['title']}: {x['kind'].lower()} at {c.get('name', 'a KTU college')}, {fmt_range(x)}. " + x.get("desc", ""), 158)
+        write(f"e/{x['slug']}.html", page(short_title(x['title'], c.get('name', '')), desc, body, ev_path(x),
                                           hero=hero(f'<a href="/">Events</a> › <a href="/{dict((k, s) for k, s, _ in KINDS).get(x["kind"], "other-events")}">{e(x["kind"])}</a>', x["title"], f"{x['kind']} · {c.get('name', '')} · {fmt_range(x)}"),
                                           head=event_jsonld(x), noindex=ended))
         if not ended:
             urls.append((ev_path(x), x.get("updated") or None))
 
+    urls.append(("/post", None))
     # Live data for the list pages: events approved after this build are fetched in the browser.
     write("data/built.json", json.dumps({"built": dt.datetime.now(dt.timezone.utc).replace(tzinfo=None).isoformat() + "Z", "ids": [x["id"] for x in evs],
                                          "slugs": {x["id"]: x["slug"] for x in evs}}, separators=(",", ":")))
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
           + "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{today}</lastmod></url>\n" for u, _ in urls) + "</urlset>\n")
-    write("robots.txt", f"User-agent: *\nDisallow: /admin\nDisallow: /event\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
+    write("robots.txt", f"User-agent: *\nDisallow: /admin\nDisallow: /event$\nDisallow: /event.html\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
     write("CNAME", "events.ktunotes.in\n")
     write(".nojekyll", "")
     print(f"built {len(evs)} events, {len(urls)} sitemap urls")
