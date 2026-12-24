@@ -1,0 +1,24 @@
+<section class="sec">
+  <div class="panel" id="agate"><p class="meta">Loading…</p></div>
+  <div id="abox" class="hide">
+    <div class="panel"><h2>Waiting for approval</h2><div id="aqueue"><p class="meta">Loading…</p></div></div>
+    <form class="panel" id="aform">
+      <h2>Add an event (published straight away)</h2>
+      <p class="meta">For events you found yourself, e.g. from a college's official page. Use the organiser's official link.</p>
+      <label>College<select id="acollege" required></select></label>
+      <label>Event name<input id="atitle" maxlength="120" required></label>
+      <div class="grid2">
+        <label>Type<select id="akind"></select></label>
+        <label>Mode<select id="amode"><option>On campus</option><option>Online</option><option>Hybrid</option></select></label>
+        <label>Starts<input type="date" id="astart" required></label>
+        <label>Ends<input type="date" id="aend"></label>
+      </div>
+      <label>Venue<input id="avenue" maxlength="120"></label>
+      <label>Link (https://…)<input id="alink" maxlength="300"></label>
+      <label>About<textarea id="adesc" rows="5" maxlength="2000" required></textarea></label>
+      <button class="btn" type="submit">Publish event</button>
+    </form>
+    <div class="panel"><h2>Published events</h2><div id="alist"><p class="meta">Loading…</p></div>
+      <p class="meta">New and changed events show on the list straight away. Their own pages (and Google) update at the next daily rebuild — or <a href="https://github.com/ktunotes/ktu-events/actions/workflows/build.yml" target="_blank" rel="noopener">run the rebuild now</a>.</p></div>
+  </div>
+</section>

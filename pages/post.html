@@ -1,0 +1,19 @@
+<section class="sec">
+  <div class="panel" id="pgate"><p class="meta">Loading…</p></div>
+  <form class="panel hide" id="pform">
+    <p class="meta" id="pcollege"></p>
+    <label>Event name<input id="ptitle" maxlength="120" required placeholder="e.g. Hack For Tomorrow 2027"></label>
+    <div class="grid2">
+      <label>Type<select id="pkind"></select></label>
+      <label>Mode<select id="pmode"><option>On campus</option><option>Online</option><option>Hybrid</option></select></label>
+      <label>Starts<input type="date" id="pstart" required></label>
+      <label>Ends <small>(leave empty for one day)</small><input type="date" id="pend"></label>
+    </div>
+    <label>Venue <small>(optional)</small><input id="pvenue" maxlength="120" placeholder="e.g. Main auditorium"></label>
+    <label>Registration / details link <small>(https://…, optional)</small><input id="plink" maxlength="300" placeholder="https://"></label>
+    <label>About the event<textarea id="pdesc" rows="6" maxlength="2000" required placeholder="What's happening, who can join, prizes, fees…"></textarea></label>
+    <button class="btn" type="submit">Send for approval</button>
+    <p class="meta">We check every event before it appears. Your name isn't shown with the event.</p>
+  </form>
+  <div class="panel"><h2>Who can post?</h2><p>Verified students of a KTU college can post that college's events — tech fests, hackathons, workshops, arts fests and more. Verify once on <a href="https://campus.ktunotes.in/verify">KTU Campus</a> with your college email or ID, then come back here.</p></div>
+</section>
