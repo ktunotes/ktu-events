@@ -35,7 +35,7 @@ SITE = "https://events.ktunotes.in"
 CAMPUS = "https://campus.ktunotes.in"
 PROJECT = "ktunotes-app"
 API_KEY = "AIzaSyB4srILtBpdl1MKU4uclCz7GfysUhf-uAM"  # public web key, same as the site's firebase-config.js
-V = "3"
+V = "4"
 
 KIND_ICON = {"Hackathon": "💻", "Tech fest": "🚀", "Workshop": "🛠️", "Arts fest": "🎨", "Cultural": "🎭",
              "Sports meet": "🏆", "Seminar / talk": "🎤", "Other": "✨"}
