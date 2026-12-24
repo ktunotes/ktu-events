@@ -480,3 +480,54 @@ footer a{color:#eadcff}
 @media (max-width:640px){#elist.panel,.past .panel{grid-template-columns:1fr}.ev{grid-template-columns:66px 1fr}}
 .panel.ev-grid{background:none;box-shadow:none;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px}
 @media (max-width:640px){.panel.ev-grid{grid-template-columns:1fr}}
+
+/* ═══ Logo + phone layout ═══ */
+.brand .logo-img{width:40px;height:40px;display:block;filter:drop-shadow(0 3px 8px rgba(219,39,119,.35))}
+.tabbar{display:none}
+@media (max-width:640px){
+  /* header: logo + account only; sections move to the bottom tab bar */
+  .top .bar{flex-wrap:nowrap;height:56px;padding-top:0;padding-bottom:0}
+  .top nav{width:auto;margin-left:auto;overflow:visible;padding:0}
+  .top nav > a{display:none!important}
+  .top nav #account{position:static}
+  .brand{font-size:16px}.brand .logo-img{width:34px;height:34px}
+  .hero{padding:6px 16px 30px}
+  .hero h1{font-size:25px}
+  .hero p{font-size:14.5px;line-height:1.45}
+  .crumbs{font-size:12px;margin-bottom:4px}
+  /* filters: full-width controls, big tap targets */
+  .filters.f-events{grid-template-columns:1fr 1fr;gap:8px;margin-top:-20px}
+  .filters.f-events select{padding:12px 10px;font-size:15px;min-height:46px}
+  .filters.f-events select:only-of-type{grid-column:1/-1}
+  .filters .f-btn{min-height:44px}
+  /* ticket cards */
+  .ev{grid-template-columns:62px 1fr;border-radius:16px}
+  .ev-date b{font-size:24px}
+  .ev-main{padding:12px 14px 14px}
+  .ev-main h3{font-size:16px}
+  .ev-main p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+  .ev-main .btn{min-height:40px}
+  /* chip rows swipe sideways instead of stacking */
+  .sec .chips{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:4px 16px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+  .sec .chips::-webkit-scrollbar{display:none}
+  .sec .chips .chip{flex:none;scroll-snap-align:start}
+  .sec h2{font-size:19px}
+  /* event page */
+  .ev-full .facts{grid-template-columns:1fr;gap:0}
+  .ev-full .facts dt{font-size:12px;text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+  .ev-full .btn{width:100%;min-height:48px}
+  /* bottom tab bar */
+  .tabbar{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:50;
+    background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+    border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(27,11,51,.08);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:var(--muted);font-size:11px;font-weight:700;border-radius:12px;min-height:48px;justify-content:center}
+  .tabbar a:hover{text-decoration:none}
+  .tabbar i{font-style:normal;font-size:19px;line-height:1;filter:grayscale(.6);opacity:.8}
+  .tabbar a.on{color:var(--blue-d);background:#f3e8ff}
+  .tabbar a.on i{filter:none;opacity:1}
+  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  footer{padding-bottom:24px}
+  footer .wrap{font-size:12.5px}
+  #toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
+}
+@media (max-width:640px){#toast{z-index:60}}

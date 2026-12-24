@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c3aed"/><stop offset=".55" stop-color="#db2777"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+<mask id="m"><rect width="64" height="64" fill="#fff"/><circle cx="0" cy="32" r="7.5"/><circle cx="64" cy="32" r="7.5"/></mask></defs>
+<linearGradient id="t" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a855f7"/><stop offset=".6" stop-color="#ec4899"/><stop offset="1" stop-color="#fb923c"/></linearGradient>
+<rect x="2" y="8" width="60" height="48" rx="12" fill="url(#g)" mask="url(#m)"/>
+<path d="M21 13.5V50.5" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" stroke-dasharray="0.1 5"/>
+<path d="M40.5 19Q40.5 32 53.5 32Q40.5 32 40.5 45Q40.5 32 27.5 32Q40.5 32 40.5 19Z" fill="#fff"/><path d="M51.5 15.3Q51.5 19.5 55.7 19.5Q51.5 19.5 51.5 23.7Q51.5 19.5 47.3 19.5Q51.5 19.5 51.5 15.3Z" fill="#fff" fill-opacity=".9"/><text x="74" y="37" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="800" font-size="27" fill="#1b0b33" letter-spacing="-.5">KTU <tspan fill="url(#t)">Events</tspan></text>
+<text x="75" y="54" font-family="Plus Jakarta Sans,Inter,Arial,sans-serif" font-weight="600" font-size="11.5" fill="#6b5b86" letter-spacing="1.6">FESTS · HACKATHONS · WORKSHOPS</text></svg>
