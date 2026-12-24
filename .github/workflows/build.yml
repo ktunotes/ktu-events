@@ -1,0 +1,41 @@
+name: Build and deploy
+# Rebuilds events.ktunotes.in from the approved events in Firestore:
+# every morning (so ended events drop off), on every push, and by hand
+# (Actions → Build and deploy → Run workflow) right after approving events.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 0 * * *"   # 05:47 IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 tools/build.py
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
