@@ -35,7 +35,7 @@ SITE = "https://events.ktunotes.in"
 CAMPUS = "https://campus.ktunotes.in"
 PROJECT = "ktunotes-app"
 API_KEY = "AIzaSyB4srILtBpdl1MKU4uclCz7GfysUhf-uAM"  # public web key, same as the site's firebase-config.js
-V = "2"
+V = "3"
 
 KIND_ICON = {"Hackathon": "💻", "Tech fest": "🚀", "Workshop": "🛠️", "Arts fest": "🎨", "Cultural": "🎭",
              "Sports meet": "🏆", "Seminar / talk": "🎤", "Other": "✨"}
@@ -119,20 +119,24 @@ def page(title, desc, body, path, hero="", script="", head="", noindex=False):
 <meta property="og:url" content="{e(url)}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KTU Events">
-<meta property="og:image" content="{SITE}/assets/og.png">
+<meta property="og:image" content="{SITE}/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
-<meta name="theme-color" content="#0b1b3f">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23f59e0b'/><text x='16' y='22' font-size='16' text-anchor='middle' font-family='Arial' font-weight='900' fill='%230b1b3f'>E</text></svg>">
+<meta name="theme-color" content="#1b0b33">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="manifest" href="/assets/site.webmanifest">
 <link rel="stylesheet" href="/assets/style.css?v={V}">
 {head}
 </head>
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/"><span class="logo">🎉</span><span>KTU Events<small>by KTUNotes</small></span></a>
+    <a class="brand" href="/"><img class="logo-img" src="/assets/logo.svg" width="40" height="40" alt=""><span>KTU Events<small>by KTUNotes</small></span></a>
     <nav><a href="/">Upcoming</a><a href="/hackathons">Hackathons</a><a href="/tech-fests">Tech fests</a><a href="/workshops">Workshops</a><a href="/post">Post an event</a><a class="nav-ext" href="{CAMPUS}/">Colleges</a><a class="nav-ext" href="https://ktunotes.in/">KTU Notes</a><span id="account"></span></nav>
   </div>
   {hero}
@@ -146,11 +150,20 @@ def page(title, desc, body, path, hero="", script="", head="", noindex=False):
     <span><a href="/">Upcoming events</a> · {' · '.join(f'<a href="/{s}">{e(n)}</a>' for _, s, n in KINDS[:4])} · <a href="{CAMPUS}/">KTU Campus</a> · <a href="https://ktunotes.in/">ktunotes.in</a></span>
   </div>
 </footer>
+<nav class="tabbar" aria-label="Sections">{tabbar(path)}</nav>
 <script type="module" src="/assets/app.js"></script>
 {script}
 </body>
 </html>
 """
+
+
+TABS = [("/", "🏠", "Upcoming"), ("/hackathons", "💻", "Hackathons"), ("/tech-fests", "🚀", "Tech fests"),
+        ("/workshops", "🛠️", "Workshops"), ("/post", "➕", "Post")]
+
+
+def tabbar(path):
+    return "".join(f'<a href="{u}"{" class=\"on\" aria-current=\"page\"" if u == path else ""}><i>{ic}</i><span>{n}</span></a>' for u, ic, n in TABS)
 
 
 def clip(t, n):
