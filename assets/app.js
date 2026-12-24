@@ -136,10 +136,10 @@ export const todayISO = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().
 export function eventCard(ev, collegeName, collegeId) {
   const range = ev.end && ev.end !== ev.start ? `${fmtDay(ev.start)} – ${fmtDay(ev.end)}` : fmtDay(ev.start);
   const d = new Date(ev.start + "T00:00:00");
-  return `<article class="ev">
-    <div class="ev-date"><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-IN", { month: "short" })}</span></div>
+  return `<article class="ev" data-kind="${esc(ev.kind)}">
+    <div class="ev-date"><em>${d.toLocaleDateString("en-IN", { weekday: "short" })}</em><b>${d.getDate()}</b><span>${d.toLocaleDateString("en-IN", { month: "short" })}</span></div>
     <div class="ev-main">
-      <div class="tags"><span class="tag">${esc(ev.kind)}</span><span class="tag code">${esc(ev.mode)}</span>${ev.status && ev.status !== "approved" ? `<span class="badge pend">${ev.status === "rejected" ? "Not published" : "Waiting for approval"}</span>` : ""}</div>
+      <div class="tags"><span class="tag kind">${esc(ev.kind)}</span><span class="tag code">${esc(ev.mode)}</span>${ev.status && ev.status !== "approved" ? `<span class="badge pend">${ev.status === "rejected" ? "Not published" : "Waiting for approval"}</span>` : ""}</div>
       <h3>${esc(ev.title)}</h3>
       <div class="meta">${range}${collegeName ? ` · <a href="https://campus.ktunotes.in/${esc(collegeId)}">${esc(collegeName)}</a>` : ""}${ev.venue ? " · " + esc(ev.venue) : ""}</div>
       <p>${esc(ev.desc)}</p>
