@@ -35,8 +35,10 @@ SITE = "https://events.ktunotes.in"
 CAMPUS = "https://campus.ktunotes.in"
 PROJECT = "ktunotes-app"
 API_KEY = "AIzaSyB4srILtBpdl1MKU4uclCz7GfysUhf-uAM"  # public web key, same as the site's firebase-config.js
-V = "1"
+V = "2"
 
+KIND_ICON = {"Hackathon": "💻", "Tech fest": "🚀", "Workshop": "🛠️", "Arts fest": "🎨", "Cultural": "🎭",
+             "Sports meet": "🏆", "Seminar / talk": "🎤", "Other": "✨"}
 KINDS = [
     ("Hackathon", "hackathons", "Hackathons"),
     ("Tech fest", "tech-fests", "Tech fests"),
@@ -130,7 +132,7 @@ def page(title, desc, body, path, hero="", script="", head="", noindex=False):
 <body>
 <header class="top">
   <div class="wrap bar">
-    <a class="brand" href="/"><span class="logo">E</span><span>KTU Events<small>by KTUNotes</small></span></a>
+    <a class="brand" href="/"><span class="logo">🎉</span><span>KTU Events<small>by KTUNotes</small></span></a>
     <nav><a href="/">Upcoming</a><a href="/hackathons">Hackathons</a><a href="/tech-fests">Tech fests</a><a href="/workshops">Workshops</a><a href="/post">Post an event</a><a class="nav-ext" href="{CAMPUS}/">Colleges</a><a class="nav-ext" href="https://ktunotes.in/">KTU Notes</a><span id="account"></span></nav>
   </div>
   {hero}
@@ -172,9 +174,9 @@ def card(ev, link=True):
     desc = ev.get("desc", "")
     short = desc if len(desc) <= 220 else desc[:217].rsplit(" ", 1)[0] + "…"
     return f"""<article class="ev" data-end="{e(ev.get('end') or ev['start'])}" data-kind="{e(ev['kind'])}" data-dist="{e(c.get('district', ''))}">
-  <div class="ev-date"><b>{d.day}</b><span>{d.strftime('%b')}</span></div>
+  <div class="ev-date"><em>{d.strftime('%a')}</em><b>{d.day}</b><span>{d.strftime('%b')}</span></div>
   <div class="ev-main">
-    <div class="tags"><span class="tag">{e(ev['kind'])}</span><span class="tag code">{e(ev.get('mode', ''))}</span></div>
+    <div class="tags"><span class="tag kind">{KIND_ICON.get(ev['kind'], '✨')} {e(ev['kind'])}</span><span class="tag code">{e(ev.get('mode', ''))}</span></div>
     <h3>{title}</h3>
     <div class="meta">{fmt_range(ev)}{' · ' + where if where else ''}</div>
     <p>{e(short)}</p>
@@ -246,7 +248,7 @@ def main():
 
     # Home
     body, up = listing(evs, "No upcoming events listed yet. Are you a verified student? Post your college's fest, hackathon or workshop.")
-    kinds_links = " ".join(f'<a class="chip" href="/{s}">{e(n)}</a>' for _, s, n in KINDS)
+    kinds_links = " ".join(f'<a class="chip kchip" data-kind="{e(k)}" href="/{s}"><i>{KIND_ICON[k]}</i>{e(n)}</a>' for k, s, n in KINDS)
     dist_links = " ".join(f'<a class="chip" href="/events-in-{slugify(d)}">{e(d)}</a>' for d in DISTRICTS)
     home = f"""<section class="sec">{filters_html()}{body}</section>
 <section class="sec"><h2>Browse by type</h2><p class="chips">{kinds_links}</p>
