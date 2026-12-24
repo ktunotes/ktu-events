@@ -534,7 +534,8 @@ footer a{color:#eadcff}
 
 /* ═══ Layout fix: cards fill the row, cleaner meta lines ═══ */
 #elist.panel,.past .panel,.panel.ev-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
-#elist .ev,.past .ev,.ev-grid .ev{max-width:560px;width:100%}
+#elist .ev,.past .ev,.ev-grid .ev{max-width:none;width:100%}
+#elist .ev:only-child,.ev-grid .ev:only-child{max-width:900px}
 .ev{align-self:stretch}
 .ev-main{display:flex;flex-direction:column}
 .ev-main > .btn{align-self:flex-start;margin-top:auto}
@@ -546,3 +547,7 @@ footer a{color:#eadcff}
 .ev-date{min-height:100%}
 .filters.f-events{align-items:center}
 @media (max-width:640px){#elist.panel,.past .panel,.panel.ev-grid{grid-template-columns:1fr}#elist .ev,.past .ev,.ev-grid .ev{max-width:none}}
+
+/* ═══ Full-width layout: use the whole screen, keep long text readable ═══ */
+.wrap{max-width:none;padding-left:clamp(16px,3.5vw,64px);padding-right:clamp(16px,3.5vw,64px)}
+.hero p,.panel > p,.sec-head p,.about p{max-width:900px}
