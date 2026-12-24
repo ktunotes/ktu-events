@@ -191,12 +191,26 @@ def ev_path(ev):
     return f"/e/{ev['slug']}"
 
 
+def _words(t):
+    import re as _re
+    return {w for w in _re.findall(r"[a-z']{4,}", t.lower().replace("govt", "government"))}
+
+
+def same_place(venue, college):
+    """True when the venue is just the college's own name (maybe with its town)."""
+    v, c = _words(venue), _words(college)
+    return bool(v) and len(v & c) / len(v) >= 0.6
+
+
 def card(ev, link=True):
     c = college_of(ev)
     d = dt.date.fromisoformat(ev["start"])
     title = f'<a href="{ev_path(ev)}">{e(ev["title"])}</a>' if link else e(ev["title"])
+    venue = ev.get("venue") or ""
+    if venue and c and same_place(venue, c.get("name", "")):
+        venue = ""  # the venue just repeats the college name
     where = " · ".join(x for x in [f'<a href="{CAMPUS}/{e(ev["college"])}">{e(c.get("name", ""))}</a>' if c else "",
-                                    e(ev.get("venue") or ""), e(c.get("district", ""))] if x)
+                                    e(venue), e(c.get("district", "")) if c.get("district", "").lower() not in venue.lower() else ""] if x)
     desc = ev.get("desc", "")
     short = desc if len(desc) <= 220 else desc[:217].rsplit(" ", 1)[0] + "…"
     return f"""<article class="ev" data-end="{e(ev.get('end') or ev['start'])}" data-kind="{e(ev['kind'])}" data-dist="{e(c.get('district', ''))}">
@@ -204,7 +218,7 @@ def card(ev, link=True):
   <div class="ev-main">
     <div class="tags"><span class="tag kind">{KIND_ICON.get(ev['kind'], '✨')} {e(ev['kind'])}</span><span class="tag code">{e(ev.get('mode', ''))}</span></div>
     <h3>{title}</h3>
-    <div class="meta">{fmt_range(ev)}{' · ' + where if where else ''}</div>
+    <div class="meta"><span class="m-when">📅 {fmt_range(ev)}</span>{f'<span class="m-where">📍 {where}</span>' if where else ''}</div>
     <p>{e(short)}</p>
     {f'<a class="btn btn-sm" href="{e(ev["link"])}" target="_blank" rel="noopener nofollow ugc">Details / register ↗</a>' if ev.get('link') else ''}
   </div>
