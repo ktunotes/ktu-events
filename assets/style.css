@@ -531,3 +531,18 @@ footer a{color:#eadcff}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom))!important}
 }
 @media (max-width:640px){#toast{z-index:60}}
+
+/* ═══ Layout fix: cards fill the row, cleaner meta lines ═══ */
+#elist.panel,.past .panel,.panel.ev-grid{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+#elist .ev,.past .ev,.ev-grid .ev{max-width:560px;width:100%}
+.ev{align-self:stretch}
+.ev-main{display:flex;flex-direction:column}
+.ev-main > .btn{align-self:flex-start;margin-top:auto}
+.ev-main .meta{display:grid;gap:3px;margin:6px 0 8px;font-size:13.5px;line-height:1.45}
+.ev-main .meta span{display:block}
+.ev-main .m-when{color:var(--text);font-weight:600}
+.ev-main .m-where{color:var(--muted)}
+.ev-main p{margin:0 0 12px}
+.ev-date{min-height:100%}
+.filters.f-events{align-items:center}
+@media (max-width:640px){#elist.panel,.past .panel,.panel.ev-grid{grid-template-columns:1fr}#elist .ev,.past .ev,.ev-grid .ev{max-width:none}}

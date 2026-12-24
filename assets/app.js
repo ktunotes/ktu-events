@@ -133,6 +133,16 @@ export function fmtDay(iso) {
 }
 export const todayISO = () => new Date(Date.now() + 5.5 * 3600e3).toISOString().slice(0, 10);
 
+const words = (t) => new Set(((t || "").toLowerCase().replace(/govt/g, "government").match(/[a-z']{4,}/g)) || []);
+// Hide the venue when it only repeats the college's name.
+function showVenue(venue, college) {
+  if (!venue) return false;
+  const v = words(venue), c = words(college);
+  if (!v.size) return true;
+  let n = 0; v.forEach((w) => { if (c.has(w)) n++; });
+  return n / v.size < 0.6;
+}
+
 export function eventCard(ev, collegeName, collegeId) {
   const range = ev.end && ev.end !== ev.start ? `${fmtDay(ev.start)} – ${fmtDay(ev.end)}` : fmtDay(ev.start);
   const d = new Date(ev.start + "T00:00:00");
@@ -141,7 +151,7 @@ export function eventCard(ev, collegeName, collegeId) {
     <div class="ev-main">
       <div class="tags"><span class="tag kind">${esc(ev.kind)}</span><span class="tag code">${esc(ev.mode)}</span>${ev.status && ev.status !== "approved" ? `<span class="badge pend">${ev.status === "rejected" ? "Not published" : "Waiting for approval"}</span>` : ""}</div>
       <h3>${esc(ev.title)}</h3>
-      <div class="meta">${range}${collegeName ? ` · <a href="https://campus.ktunotes.in/${esc(collegeId)}">${esc(collegeName)}</a>` : ""}${ev.venue ? " · " + esc(ev.venue) : ""}</div>
+      <div class="meta"><span class="m-when">📅 ${range}</span>${collegeName || showVenue(ev.venue, collegeName) ? `<span class="m-where">📍 ${[collegeName ? `<a href="https://campus.ktunotes.in/${esc(collegeId)}">${esc(collegeName)}</a>` : "", showVenue(ev.venue, collegeName) ? esc(ev.venue) : ""].filter(Boolean).join(" · ")}</span>` : ""}</div>
       <p>${esc(ev.desc)}</p>
       ${ev.link ? `<a class="btn btn-sm" href="${esc(ev.link)}" target="_blank" rel="noopener nofollow ugc">Details / register ↗</a>` : ""}
     </div></article>`;
